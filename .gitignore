@@ -1,0 +1,6 @@
+﻿*.main
+*.zip
+__pycache__/
+*.pyc
+/out/
+z8-af0447-fenestra-v35.main

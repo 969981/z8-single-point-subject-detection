@@ -1,0 +1,304 @@
+{
+ "schema": "z8-af0447-core-hooks/v1",
+ "code_begin": "0x401a0000",
+ "code_bytes": 278310,
+ "code_sha256": "a0e501aa17939d57b60abd62a5b1ae6a5fab386f73c88b65a802ba8bae7a8705",
+ "hooks": [
+  {
+   "va": "0x403db694",
+   "before": "1f180071",
+   "after": "1addf717",
+   "kind": "function-entry",
+   "symbol": "fx_z8_menu_page",
+   "branch": "b"
+  },
+  {
+   "va": "0x4032e130",
+   "before": "098995d2",
+   "after": "d293fa17",
+   "kind": "function-entry",
+   "symbol": "fx_z8_menu_text",
+   "branch": "b"
+  },
+  {
+   "va": "0x40d60ec8",
+   "before": "f963bca9",
+   "after": "91c9d117",
+   "kind": "function-entry",
+   "symbol": "fx_z8_system_dispatch",
+   "branch": "b"
+  },
+  {
+   "va": "0x403af53c",
+   "before": "f60f1df8",
+   "after": "bf8bf817",
+   "kind": "function-entry",
+   "symbol": "fx_z8_menu_navigate",
+   "branch": "b"
+  },
+  {
+   "va": "0x407dea74",
+   "before": "099c9cd2",
+   "after": "c1efe717",
+   "kind": "function-entry",
+   "symbol": "fx_z8_ptp_lookup",
+   "branch": "b"
+  },
+  {
+   "va": "0x407dd4a0",
+   "before": "888e9cd2",
+   "after": "37f5e717",
+   "kind": "function-entry",
+   "symbol": "fx_z8_ptp_session",
+   "branch": "b"
+  },
+  {
+   "va": "0x40356a74",
+   "before": "f60f1df8",
+   "after": "c30ffa17",
+   "kind": "function-entry",
+   "symbol": "fx_z8_ptp_operations",
+   "branch": "b"
+  },
+  {
+   "va": "0x40c05728",
+   "before": "ff8305d1",
+   "after": "ea54d717",
+   "kind": "function-entry",
+   "symbol": "fx_z8_rtos_printf",
+   "branch": "b"
+  },
+  {
+   "va": "0x403fe284",
+   "before": "3364ff97",
+   "after": "3539f797",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_wait_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x403fe2dc",
+   "before": "be63ff97",
+   "after": "d038f797",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_poll_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x40401264",
+   "before": "3b58ff97",
+   "after": "3d2df797",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_wait_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x404012b0",
+   "before": "c957ff97",
+   "after": "db2cf797",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_poll_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x40507274",
+   "before": "3740fb97",
+   "after": "3915f397",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_wait_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x405072b8",
+   "before": "c73ffb97",
+   "after": "d914f397",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_poll_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x40616888",
+   "before": "b202f797",
+   "after": "b4d7ee97",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_wait_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x4061694c",
+   "before": "2202f797",
+   "after": "34d7ee97",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_poll_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x40618b84",
+   "before": "f3f9f697",
+   "after": "f5ceee97",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_wait_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x40618be0",
+   "before": "7df9f697",
+   "after": "8fceee97",
+   "kind": "ui-main-loop",
+   "symbol": "fx_native_ui_poll_native",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ede28",
+   "before": "caddff97",
+   "after": "4d94fb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ede44",
+   "before": "c8ddff97",
+   "after": "7b94fb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ee174",
+   "before": "f7dcff97",
+   "after": "7a93fb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ee190",
+   "before": "f5dcff97",
+   "after": "a893fb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ee28c",
+   "before": "b1dcff97",
+   "after": "3493fb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ee2a8",
+   "before": "afdcff97",
+   "after": "6293fb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef13c",
+   "before": "05d9ff97",
+   "after": "888ffb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef158",
+   "before": "03d9ff97",
+   "after": "b68ffb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef284",
+   "before": "b3d8ff97",
+   "after": "368ffb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef2a0",
+   "before": "b1d8ff97",
+   "after": "648ffb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef3e0",
+   "before": "5cd8ff97",
+   "after": "df8efb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef3fc",
+   "before": "5ad8ff97",
+   "after": "0d8ffb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef598",
+   "before": "eed7ff97",
+   "after": "718efb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef5b4",
+   "before": "ecd7ff97",
+   "after": "9f8efb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef7e4",
+   "before": "5bd7ff97",
+   "after": "de8dfb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef800",
+   "before": "59d7ff97",
+   "after": "0c8efb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef8a0",
+   "before": "2cd7ff97",
+   "after": "af8dfb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_enter",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402ef8bc",
+   "before": "2ad7ff97",
+   "after": "dd8dfb97",
+   "kind": "font-request",
+   "symbol": "fx_z8_font_leave",
+   "branch": "bl"
+  },
+  {
+   "va": "0x402eeb38",
+   "before": "ba761694",
+   "after": "2291fb97",
+   "kind": "font-line-probe",
+   "symbol": "fx_z8_font_line_metrics",
+   "branch": "bl"
+  }
+ ]
+}
