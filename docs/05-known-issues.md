@@ -1,5 +1,17 @@
 # Known issues / 已知问题
 
+## 0. v36-lite has no Fenestra runtime (by design)
+
+The recommended build (v36-lite) uses a 1,552-byte menu/UI-only core. It has **no** Fenestra
+menu, PTP/debug interface, RTOS monitor, Linux agent, module loader or AF observer. Consequences:
+
+- Fenestra Workbench cannot connect (expected);
+- the camera menu has no Fenestra/module-management entry;
+- everything AF-related (menu, detection box, dual box, redraw, persistence) still works and was
+  verified on a real camera.
+
+Use v35 if you need the debug/observer runtime.
+
 ## 1. HUD subject-type icon is still missing
 
 Single-point AF works, but the small person/animal/bird icon that normally appears next to the

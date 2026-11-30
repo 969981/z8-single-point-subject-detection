@@ -16,6 +16,20 @@ Do not use any other firmware version: every offset here is bound to C 3.11.
 
 ## 1. Build the patched MAIN
 
+Recommended (no Fenestra runtime, 1,552-byte menu/UI-only core):
+
+```bash
+python3 tools/build_v36lite.py --stock-main stock_main.bi --out z8-af0447-fenestra-v36lite.main
+```
+
+Expected output:
+
+```
+result SHA256: 84c9b6f66dcd33dacfe89fe98ca61249df79e88c8d6b01cbdab727ac73df493f
+```
+
+Full Fenestra runtime (debug build, 278,310-byte core with PTP/observer):
+
 ```bash
 python3 tools/build_v35.py --stock-main stock_main.bi --out z8-af0447-fenestra-v35.main
 ```
@@ -52,7 +66,14 @@ The official package is a signed container. Repacking requires the community pac
    non-target modules (`ex2070_030000.bi`, `_tpj01_0210.bin`, `vr2070_010100.bi`,
    `li2070_0311b0.bi`) byte-identical to official.
 
-Expected packaged result (if you use the same identity tag `04.47.s8`):
+Expected packaged result for v36-lite (identity tag `04.47.l1`):
+
+```
+Z_8_0447.bin  99,051,117 B
+SHA256 8f993d2ae2f28e3b9ffe7d8b43dc15f2928ea85beeb68f42004c9e80e5462bd3
+```
+
+Expected packaged result for v35 (identity tag `04.47.s8`):
 
 ```
 Z_8_0447.bin  99,051,117 B

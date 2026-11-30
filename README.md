@@ -26,6 +26,16 @@ Tested on **Nikon Z8 firmware C 3.11** (the patch line reports itself as `04.47`
 | **Checkbox state persists** across power-off (battery pull) and standby/resume | ✅ real camera |
 | HUD **subject-type icon** next to the AF-area-mode icon | ❌ not solved (see `docs/05-known-issues.md`) |
 
+### Two builds
+
+| Build | Core | Runtime | Use |
+|---|---|---|---|
+| **v36-lite** (recommended) | 1,552 B menu/UI-only | **no** Fenestra menu, no PTP/RTOS/Linux/module/AF observer | daily use: same AF features, minimal attack surface |
+| v35 (full) | 278,310 B | includes Fenestra menu + PTP debug/observer | debugging / development |
+
+Both builds have the same AF behaviour: single-point detection box, AF box + detection box
+coexistence, instant checkbox redraw, persistent checkbox.
+
 ### What is *not* in this repo
 
 - **No Nikon firmware** and no complete patched firmware image. You must own a legal copy of the official Z8 update and generate the patched image locally.
@@ -46,6 +56,12 @@ Tested on **Nikon Z8 firmware C 3.11** (the patch line reports itself as `04.47`
 #    with the community key tool (nikon-fw-key-tool). MAIN = eg.bin[:81807709].
 
 # 2) Build the patched MAIN (requires Python 3):
+#    recommended, no Fenestra runtime:
+python3 tools/build_v36lite.py --stock-main /path/to/stock_main.bi --out z8-af0447-fenestra-v36lite.main
+# expected SHA256:
+#   84c9b6f66dcd33dacfe89fe98ca61249df79e88c8d6b01cbdab727ac73df493f
+
+#    full Fenestra runtime (debug build):
 python3 tools/build_v35.py --stock-main /path/to/stock_main.bi --out z8-af0447-fenestra-v35.main
 # expected SHA256:
 #   52106caeea1eeeb6b63b6d0bdb1ac814f5d2233928d914d78a042fce50bb39a1
@@ -58,12 +74,16 @@ python3 tools/build_v35.py --stock-main /path/to/stock_main.bi --out z8-af0447-f
 
 ```
 data/af0447-spans.json   39 composition spans (menu/observer) for the official MAIN
+data/af0447-spans-lite.json  same spans, branch targets into the lite core (v36-lite)
 data/core.bin            resident AF observer core (278,310 B, placed at 0x401A0000)
 data/core-hooks.json     37 hook words for the core
+data/core_lite.bin       menu/UI-only core (1,552 B) for v36-lite
+data/core-lite-hooks.json 33 hook words for the lite core
 data/arena_v35.bin       relocated arena: producer shim + Z9 5.30 slice + dual-box stub
-data/patches.json        26 patches: masks, entries, toggle hook, mask migration,
-                         carrier data words, public version, identity tags
-tools/build_v35.py       applies everything to an official MAIN, verifies SHA-256
+data/patches.json        26 patches for v35 (identity 04.47.s8)
+data/patches-lite.json   26 patches for v36-lite (identity 04.47.l1)
+tools/build_v35.py       applies the full build to an official MAIN, verifies SHA-256
+tools/build_v36lite.py   applies the lite build, verifies SHA-256
 docs/                    mechanism, build, merge-with-NFP, test record, known issues
 ```
 
@@ -124,6 +144,12 @@ GPL-3.0. See `LICENSE`.
 #    MAIN = eg.bin[:81807709]
 
 # 2) 构建补丁后的 MAIN（需要 Python 3）：
+#    推荐：不含 Fenestra 运行时的精简版
+python3 tools/build_v36lite.py --stock-main /path/to/stock_main.bi --out z8-af0447-fenestra-v36lite.main
+# 期望 SHA256：
+#   84c9b6f66dcd33dacfe89fe98ca61249df79e88c8d6b01cbdab727ac73df493f
+
+#    完整 Fenestra 运行时（调试版）：
 python3 tools/build_v35.py --stock-main /path/to/stock_main.bi --out z8-af0447-fenestra-v35.main
 # 期望 SHA256：
 #   52106caeea1eeeb6b63b6d0bdb1ac814f5d2233928d914d78a042fce50bb39a1
