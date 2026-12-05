@@ -25,6 +25,7 @@ Tested on **Nikon Z8 firmware C 3.11** (the patch line reports itself as `04.47`
 | Checkbox toggling **refreshes immediately** (no cursor move needed) | ✅ real camera |
 | **Checkbox state persists** across power-off (battery pull) and standby/resume | ✅ real camera |
 | HUD **subject-type icon** next to the AF-area-mode icon | ❌ not solved (see `docs/05-known-issues.md`) |
+| **Dynamic-area AF S/M/L** subject detection (experimental module, keeps native AF frame + assist points) | ✅ real camera (module; not in v35/v36 builds yet — see `docs/06-dynamic-area.md`) |
 
 ### Two builds
 
@@ -35,6 +36,14 @@ Tested on **Nikon Z8 firmware C 3.11** (the patch line reports itself as `04.47`
 
 Both builds have the same AF behaviour: single-point detection box, AF box + detection box
 coexistence, instant checkbox redraw, persistent checkbox.
+
+### Experimental: dynamic-area AF (S/M/L) detection
+
+A separate research line enables subject detection in **Dynamic-area AF S/M/L** using a Fenestra
+runtime module, keeping the native dynamic AF frame and its assist points on screen together with
+the detection box. It is **not** merged into the v35/v36 builds yet. Mechanism, patch words,
+test record and open items: [`docs/06-dynamic-area.md`](docs/06-dynamic-area.md); module file:
+[`experimental/af_detect-dynmode-v10.wlm`](experimental/af_detect-dynmode-v10.wlm).
 
 ### What is *not* in this repo
 
@@ -84,6 +93,8 @@ data/patches.json        26 patches for v35 (identity 04.47.s8)
 data/patches-lite.json   26 patches for v36-lite (identity 04.47.l1)
 tools/build_v35.py       applies the full build to an official MAIN, verifies SHA-256
 tools/build_v36lite.py   applies the lite build, verifies SHA-256
+docs/06-dynamic-area.md  dynamic-area AF (S/M/L) detection: research status, patches, open items
+experimental/            runtime module for dynamic-area AF (Fenestra WLM, not a firmware build)
 docs/                    mechanism, build, merge-with-NFP, test record, known issues
 ```
 
@@ -123,6 +134,13 @@ GPL-3.0. See `LICENSE`.
 | 勾选/取消**立即刷新**（无需移动光标） | ✅ 真机 |
 | 勾选状态**持久化**：关机取电池、待机休眠唤醒后保留 | ✅ 真机 |
 | HUD 拍摄对象类型图标（AF 区域图标旁） | ❌ 未解决（见 `docs/05-known-issues.md`） |
+| **动态区域 AF S/M/L** 拍摄对象侦测（实验模块，保留原生 AF 框与辅助点） | ✅ 真机（模块形态，尚未并入 v35/v36 构建 — 见 `docs/06-dynamic-area.md`） |
+
+### 实验线：动态区域 AF S/M/L 侦测
+
+另有一条研究线：用 Fenestra 运行期模块让**动态区域 AF S/M/L** 也出现拍摄对象识别框，且原生动态 AF 框与辅助点仍保留、与识别框同屏。
+该功能**尚未并入** v35/v36 构建。原理、补丁字、测试记录与待办见 [`docs/06-dynamic-area.md`](docs/06-dynamic-area.md)；模块见
+[`experimental/af_detect-dynmode-v10.wlm`](experimental/af_detect-dynmode-v10.wlm)。
 
 ### 仓库里**没有**什么
 
